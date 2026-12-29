@@ -1,6 +1,8 @@
 package neonui;
 
 import arc.graphics.Color;
+import arc.scene.style.Drawable;
+import arc.scene.style.NinePatchDrawable;
 import arc.scene.style.TextureRegionDrawable;
 import mindustry.gen.Tex;
 import mindustry.mod.Mod;
@@ -8,121 +10,84 @@ import mindustry.ui.Styles;
 
 public class NeonUI extends Mod {
 
-    private static final Color DARK_BG = Color.valueOf("080c18");
-    private static final Color DARK_PANEL = Color.valueOf("161e3a");
-    private static final Color DARK_PANEL_DARK = Color.valueOf("0e1428");
     private static final Color NEON_CYAN = Color.valueOf("00f0ff");
     private static final Color NEON_PINK = Color.valueOf("ff2a85");
-    private static final Color TEXT_COLOR = Color.valueOf("d8e4ff");
+    private static final Color TEXT_NEON = Color.valueOf("9ef0ff");
+    private static final Color DARK_BLUE = Color.valueOf("0a1024");
+    private static final Color DARK_PANEL = Color.valueOf("101a38");
+    private static final Color DARK_BORDER = Color.valueOf("00f0ffcc");
+
+    private static void setTint(Drawable d, Color c) {
+        if (d == null) return;
+        if (d instanceof TextureRegionDrawable tr) {
+            tr.tint.set(c);
+        } else if (d instanceof NinePatchDrawable np) {
+            np.tint.set(c);
+        }
+    }
 
     @Override
     public void init() {
-        var whiteui = (TextureRegionDrawable) Tex.whiteui;
+        // Меняем цвета существующих Drawable НА МЕСТЕ,
+        // чтобы уже созданные HUD, чат, миникарта и тулбар увидели изменения.
+        setTint(Styles.black, DARK_BLUE);
+        setTint(Styles.black9, new Color(0.03f, 0.05f, 0.12f, 0.92f));
+        setTint(Styles.black8, new Color(0.04f, 0.06f, 0.14f, 0.85f));
+        setTint(Styles.black6, new Color(0.05f, 0.09f, 0.20f, 0.78f)); // чат, HUD, подложки
+        setTint(Styles.black5, new Color(0.06f, 0.11f, 0.24f, 0.65f));
+        setTint(Styles.black3, new Color(0.08f, 0.14f, 0.30f, 0.45f));
 
-        Styles.black = whiteui.tint(DARK_BG);
-        Styles.black9 = whiteui.tint(DARK_BG.r, DARK_BG.g, DARK_BG.b, 0.9f);
-        Styles.black8 = whiteui.tint(DARK_BG.r, DARK_BG.g, DARK_BG.b, 0.8f);
-        Styles.black6 = whiteui.tint(0.05f, 0.09f, 0.19f, 0.7f);
-        Styles.black5 = whiteui.tint(0.07f, 0.11f, 0.24f, 0.6f);
-        Styles.black3 = whiteui.tint(0.10f, 0.16f, 0.33f, 0.4f);
-        Styles.none = whiteui.tint(0, 0, 0, 0);
+        setTint(Styles.grayPanel, DARK_PANEL);
+        setTint(Styles.grayPanelDark, new Color(0.04f, 0.07f, 0.15f, 1f));
+        setTint(Styles.flatDown, NEON_PINK);
+        setTint(Styles.flatOver, new Color(0f, 0.94f, 1f, 0.35f));
+        setTint(Styles.accentDrawable, NEON_CYAN);
 
-        Styles.grayPanel = whiteui.tint(DARK_PANEL);
-        Styles.grayPanelDark = whiteui.tint(DARK_PANEL_DARK);
-        Styles.flatDown = whiteui.tint(NEON_PINK.r, NEON_PINK.g, NEON_PINK.b, 0.8f);
-        Styles.flatOver = whiteui.tint(NEON_CYAN.r, NEON_CYAN.g, NEON_CYAN.b, 0.35f);
-        Styles.accentDrawable = whiteui.tint(NEON_CYAN);
+        // Рамки, окна, кнопки, панели
+        setTint(Tex.pane, DARK_BORDER);        // рамка миникарты, тулбар, слоты
+        setTint(Tex.windowEmpty, DARK_BORDER); // окна диалогов
+        setTint(Tex.button, new Color(0.07f, 0.12f, 0.25f, 1f));
+        setTint(Tex.buttonOver, NEON_CYAN);
+        setTint(Tex.buttonDown, NEON_PINK);
 
-        Styles.defaultb.up = whiteui.tint(0.11f, 0.16f, 0.28f, 1f);
-        Styles.defaultb.over = Styles.flatOver;
-        Styles.defaultb.down = Styles.flatDown;
-
-        Styles.defaultt.up = whiteui.tint(0.11f, 0.16f, 0.28f, 1f);
+        // Тексты и кнопки
+        Styles.defaultt.fontColor = TEXT_NEON;
         Styles.defaultt.over = Styles.flatOver;
         Styles.defaultt.down = Styles.flatDown;
-        Styles.defaultt.fontColor = TEXT_COLOR;
 
-        Styles.flatt.up = Styles.black;
-        Styles.flatt.over = Styles.flatOver;
-        Styles.flatt.down = Styles.flatDown;
-        Styles.flatt.fontColor = TEXT_COLOR;
+        Styles.flatt.fontColor = TEXT_NEON;
+        Styles.grayt.fontColor = TEXT_NEON;
+        Styles.cleart.fontColor = TEXT_NEON;
+        Styles.flatTogglet.fontColor = TEXT_NEON;
+        Styles.togglet.fontColor = TEXT_NEON;
+        Styles.flatBordert.fontColor = TEXT_NEON;
 
-        Styles.grayt.up = Styles.grayPanel;
-        Styles.grayt.over = Styles.flatOver;
-        Styles.grayt.down = Styles.flatDown;
-        Styles.grayt.fontColor = TEXT_COLOR;
+        Styles.defaultLabel.fontColor = TEXT_NEON;
+        Styles.outlineLabel.fontColor = TEXT_NEON;
+        Styles.techLabel.fontColor = NEON_CYAN;
+        Styles.monoLabel.fontColor = TEXT_NEON;
 
-        Styles.cleart.up = Styles.black6;
-        Styles.cleart.over = Styles.flatOver;
-        Styles.cleart.down = Styles.flatDown;
-        Styles.cleart.fontColor = TEXT_COLOR;
+        Styles.defaultField.fontColor = TEXT_NEON;
+        Styles.defaultCheck.fontColor = TEXT_NEON;
 
-        Styles.flatTogglet.up = Styles.black;
-        Styles.flatTogglet.over = Styles.flatOver;
-        Styles.flatTogglet.down = Styles.flatDown;
-        Styles.flatTogglet.checked = Styles.accentDrawable;
-        Styles.flatTogglet.fontColor = TEXT_COLOR;
-
-        Styles.togglet.up = whiteui.tint(0.11f, 0.16f, 0.28f, 1f);
-        Styles.togglet.over = Styles.flatOver;
-        Styles.togglet.down = Styles.flatDown;
-        Styles.togglet.checked = Styles.accentDrawable;
-        Styles.togglet.fontColor = TEXT_COLOR;
-
-        Styles.flatBordert.up = Styles.grayPanel;
-        Styles.flatBordert.over = Styles.flatOver;
-        Styles.flatBordert.down = Styles.flatDown;
-        Styles.flatBordert.fontColor = TEXT_COLOR;
-
-        Styles.emptyi.imageUpColor = TEXT_COLOR;
+        // Иконки в HUD и тулбаре (кнопка "Командовать", верхние кнопки и т.д.)
+        Styles.emptyi.imageUpColor = TEXT_NEON;
         Styles.emptyi.imageOverColor = NEON_CYAN;
         Styles.emptyi.imageDownColor = NEON_PINK;
         Styles.emptyi.imageCheckedColor = NEON_CYAN;
 
-        Styles.graySquarei.up = Styles.grayPanel;
-        Styles.graySquarei.over = Styles.flatOver;
-        Styles.graySquarei.down = Styles.flatDown;
-        Styles.graySquarei.imageUpColor = TEXT_COLOR;
+        Styles.graySquarei.imageUpColor = TEXT_NEON;
         Styles.graySquarei.imageOverColor = NEON_CYAN;
 
-        Styles.flati.up = Styles.black;
-        Styles.flati.over = Styles.flatOver;
-        Styles.flati.down = Styles.flatDown;
-
-        Styles.squarei.up = Styles.grayPanel;
-        Styles.squarei.over = Styles.flatOver;
-        Styles.squarei.down = Styles.flatDown;
-
-        Styles.clearNonei.up = Styles.none;
-        Styles.clearNonei.over = Styles.flatOver;
-        Styles.clearNonei.down = Styles.flatDown;
-        Styles.clearNonei.imageUpColor = TEXT_COLOR;
+        Styles.clearNonei.imageUpColor = TEXT_NEON;
         Styles.clearNonei.imageOverColor = NEON_CYAN;
 
-        Styles.cleari.up = Styles.black6;
-        Styles.cleari.over = Styles.flatOver;
-        Styles.cleari.down = Styles.flatDown;
-        Styles.cleari.imageUpColor = TEXT_COLOR;
+        Styles.cleari.imageUpColor = TEXT_NEON;
+        Styles.clearTogglei.imageUpColor = TEXT_NEON;
+        Styles.clearTogglei.imageOverColor = NEON_CYAN;
+        Styles.clearTogglei.imageCheckedColor = NEON_CYAN;
 
-        Styles.clearTogglei.up = Styles.black6;
-        Styles.clearTogglei.over = Styles.flatOver;
-        Styles.clearTogglei.down = Styles.flatDown;
-        Styles.clearTogglei.checked = Styles.accentDrawable;
-
-        Styles.defaultLabel.fontColor = TEXT_COLOR;
-        Styles.outlineLabel.fontColor = TEXT_COLOR;
-        Styles.techLabel.fontColor = NEON_CYAN;
-
-        Styles.defaultField.fontColor = TEXT_COLOR;
-        Styles.defaultCheck.fontColor = TEXT_COLOR;
-
-        Styles.defaultDialog.stageBackground = Styles.black9;
         Styles.defaultDialog.titleFontColor = NEON_CYAN;
-
-        Styles.fullDialog.stageBackground = Styles.black;
         Styles.fullDialog.titleFontColor = NEON_CYAN;
-
-        Styles.defaultTree.background = Styles.black5;
-        Styles.defaultTree.over = Styles.flatOver;
     }
 }
