@@ -2,7 +2,6 @@ package neonui;
 
 import arc.graphics.Color;
 import arc.scene.style.Drawable;
-import arc.scene.style.NinePatchDrawable;
 import arc.scene.style.TextureRegionDrawable;
 import mindustry.gen.Tex;
 import mindustry.mod.Mod;
@@ -22,13 +21,7 @@ public class NeonUI extends Mod {
     private static final Color TEXT_COLOR = Color.valueOf("d8e4ff");
 
     private static Drawable tint(Drawable d, Color c) {
-        if (d instanceof TextureRegionDrawable tr) {
-            return tr.tint(c);
-        }
-        if (d instanceof NinePatchDrawable np) {
-            return np.tint(c);
-        }
-        return d;
+        return d == null ? null : d.tint(c);
     }
 
     @Override
@@ -36,17 +29,17 @@ public class NeonUI extends Mod {
         var whiteui = (TextureRegionDrawable) Tex.whiteui;
 
         Styles.black = whiteui.tint(DARK_BG);
-        Styles.black9 = whiteui.tint("080c18e6");
-        Styles.black8 = whiteui.tint("0b1024cc");
+        Styles.black9 = whiteui.tint(Color.valueOf("080c18e6"));
+        Styles.black8 = whiteui.tint(Color.valueOf("0b1024cc"));
         Styles.black6 = whiteui.tint(DARK_CHAT);
-        Styles.black5 = whiteui.tint("121c3c99");
-        Styles.black3 = whiteui.tint("1a285466");
+        Styles.black5 = whiteui.tint(Color.valueOf("121c3c99"));
+        Styles.black3 = whiteui.tint(Color.valueOf("1a285466"));
         Styles.none = whiteui.tint(0, 0, 0, 0);
 
         Styles.grayPanel = whiteui.tint(DARK_PANEL);
         Styles.grayPanelDark = whiteui.tint(DARK_PANEL_DARK);
         Styles.flatDown = whiteui.tint(DARK_BORDER);
-        Styles.flatOver = whiteui.tint("00f0ff55");
+        Styles.flatOver = whiteui.tint(Color.valueOf("00f0ff55"));
         Styles.accentDrawable = whiteui.tint(NEON_CYAN);
 
         Drawable pane = tint(Tex.pane, NEON_BORDER);
