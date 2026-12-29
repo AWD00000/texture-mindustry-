@@ -1,7 +1,6 @@
 package neonui;
 
 import arc.graphics.Color;
-import arc.scene.style.Drawable;
 import arc.scene.style.TextureRegionDrawable;
 import mindustry.gen.Tex;
 import mindustry.mod.Mod;
@@ -9,52 +8,38 @@ import mindustry.ui.Styles;
 
 public class NeonUI extends Mod {
 
-    private static final Color NEON_CYAN = Color.valueOf("00f0ff");
-    private static final Color NEON_PINK = Color.valueOf("ff2a85");
-    private static final Color NEON_BORDER = Color.valueOf("00f0ffcc");
-
     private static final Color DARK_BG = Color.valueOf("080c18");
-    private static final Color DARK_CHAT = Color.valueOf("0e1630b8");
     private static final Color DARK_PANEL = Color.valueOf("161e3a");
     private static final Color DARK_PANEL_DARK = Color.valueOf("0e1428");
-    private static final Color DARK_BORDER = Color.valueOf("ff2a85aa");
+    private static final Color NEON_CYAN = Color.valueOf("00f0ff");
+    private static final Color NEON_PINK = Color.valueOf("ff2a85");
     private static final Color TEXT_COLOR = Color.valueOf("d8e4ff");
-
-    private static Drawable tint(Drawable d, Color c) {
-        return d == null ? null : d.tint(c);
-    }
 
     @Override
     public void init() {
         var whiteui = (TextureRegionDrawable) Tex.whiteui;
 
         Styles.black = whiteui.tint(DARK_BG);
-        Styles.black9 = whiteui.tint(Color.valueOf("080c18e6"));
-        Styles.black8 = whiteui.tint(Color.valueOf("0b1024cc"));
-        Styles.black6 = whiteui.tint(DARK_CHAT);
-        Styles.black5 = whiteui.tint(Color.valueOf("121c3c99"));
-        Styles.black3 = whiteui.tint(Color.valueOf("1a285466"));
+        Styles.black9 = whiteui.tint(DARK_BG.r, DARK_BG.g, DARK_BG.b, 0.9f);
+        Styles.black8 = whiteui.tint(DARK_BG.r, DARK_BG.g, DARK_BG.b, 0.8f);
+        Styles.black6 = whiteui.tint(0.05f, 0.09f, 0.19f, 0.7f);
+        Styles.black5 = whiteui.tint(0.07f, 0.11f, 0.24f, 0.6f);
+        Styles.black3 = whiteui.tint(0.10f, 0.16f, 0.33f, 0.4f);
         Styles.none = whiteui.tint(0, 0, 0, 0);
 
         Styles.grayPanel = whiteui.tint(DARK_PANEL);
         Styles.grayPanelDark = whiteui.tint(DARK_PANEL_DARK);
-        Styles.flatDown = whiteui.tint(DARK_BORDER);
-        Styles.flatOver = whiteui.tint(Color.valueOf("00f0ff55"));
+        Styles.flatDown = whiteui.tint(NEON_PINK.r, NEON_PINK.g, NEON_PINK.b, 0.8f);
+        Styles.flatOver = whiteui.tint(NEON_CYAN.r, NEON_CYAN.g, NEON_CYAN.b, 0.35f);
         Styles.accentDrawable = whiteui.tint(NEON_CYAN);
 
-        Drawable pane = tint(Tex.pane, NEON_BORDER);
-        Drawable window = tint(Tex.windowEmpty, NEON_BORDER);
-        Drawable button = tint(Tex.button, Color.valueOf("1c2848"));
-        Drawable buttonOver = tint(Tex.buttonOver, NEON_BORDER);
-        Drawable buttonDown = tint(Tex.buttonDown, NEON_PINK);
+        Styles.defaultb.up = whiteui.tint(0.11f, 0.16f, 0.28f, 1f);
+        Styles.defaultb.over = Styles.flatOver;
+        Styles.defaultb.down = Styles.flatDown;
 
-        Styles.defaultb.up = button;
-        Styles.defaultb.over = buttonOver;
-        Styles.defaultb.down = buttonDown;
-
-        Styles.defaultt.up = button;
-        Styles.defaultt.over = buttonOver;
-        Styles.defaultt.down = buttonDown;
+        Styles.defaultt.up = whiteui.tint(0.11f, 0.16f, 0.28f, 1f);
+        Styles.defaultt.over = Styles.flatOver;
+        Styles.defaultt.down = Styles.flatDown;
         Styles.defaultt.fontColor = TEXT_COLOR;
 
         Styles.flatt.up = Styles.black;
@@ -78,13 +63,13 @@ public class NeonUI extends Mod {
         Styles.flatTogglet.checked = Styles.accentDrawable;
         Styles.flatTogglet.fontColor = TEXT_COLOR;
 
-        Styles.togglet.up = button;
-        Styles.togglet.over = buttonOver;
-        Styles.togglet.down = buttonDown;
+        Styles.togglet.up = whiteui.tint(0.11f, 0.16f, 0.28f, 1f);
+        Styles.togglet.over = Styles.flatOver;
+        Styles.togglet.down = Styles.flatDown;
         Styles.togglet.checked = Styles.accentDrawable;
         Styles.togglet.fontColor = TEXT_COLOR;
 
-        Styles.flatBordert.up = pane;
+        Styles.flatBordert.up = Styles.grayPanel;
         Styles.flatBordert.over = Styles.flatOver;
         Styles.flatBordert.down = Styles.flatDown;
         Styles.flatBordert.fontColor = TEXT_COLOR;
@@ -104,7 +89,7 @@ public class NeonUI extends Mod {
         Styles.flati.over = Styles.flatOver;
         Styles.flati.down = Styles.flatDown;
 
-        Styles.squarei.up = pane;
+        Styles.squarei.up = Styles.grayPanel;
         Styles.squarei.over = Styles.flatOver;
         Styles.squarei.down = Styles.flatDown;
 
@@ -131,11 +116,9 @@ public class NeonUI extends Mod {
         Styles.defaultField.fontColor = TEXT_COLOR;
         Styles.defaultCheck.fontColor = TEXT_COLOR;
 
-        Styles.defaultDialog.background = window;
         Styles.defaultDialog.stageBackground = Styles.black9;
         Styles.defaultDialog.titleFontColor = NEON_CYAN;
 
-        Styles.fullDialog.background = window;
         Styles.fullDialog.stageBackground = Styles.black;
         Styles.fullDialog.titleFontColor = NEON_CYAN;
 
