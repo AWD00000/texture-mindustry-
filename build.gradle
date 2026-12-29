@@ -1,0 +1,25 @@
+plugins {
+    id 'java'
+}
+
+group 'neonui'
+version '1.0'
+
+repositories {
+    mavenCentral()
+    maven { url 'https://jitpack.io' }
+}
+
+dependencies {
+    compileOnly 'com.github.Anuken.Arc:arc-core:master-SNAPSHOT'
+    compileOnly 'com.github.Anuken.Mindustry:core:master-SNAPSHOT'
+}
+
+java {
+    sourceCompatibility = JavaVersion.VERSION_17
+    targetCompatibility = JavaVersion.VERSION_17
+}
+
+jar {
+    archiveFileName = 'neon-ui.jar'
+}
