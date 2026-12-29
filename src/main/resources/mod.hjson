@@ -1,0 +1,7 @@
+name: Neon UI
+displayName: Neon UI Redesign
+author: AWD00000
+description: Тёмный неон для UI и HUD Mindustry v8
+version: 1.0
+minGameVersion: 146
+dependencies: []
